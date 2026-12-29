@@ -32,7 +32,7 @@ Yeni sürüm çıkınca üstte yeşil **Güncelle** düğmesi görünür. Kaldı
 
 ## Açık kaynak
 
-Kod [MIT lisanslı](LICENSE): kendi bilgisayarında değiştirebilir, kendi sürümünü paylaşabilirsin. Bu depoya yalnız Yapaycı yazar; kendi sürümün için **Fork**'a bas. Gabarito ve Jersey 15 yazı tipleri SIL OFL, WebView2 dosyaları Microsoft lisanslıdır; lisansları yanlarında durur.
+Kod [MIT lisanslı](LICENSE): kendi bilgisayarında değiştirebilir, kendi sürümünü paylaşabilirsin. Bu depoya yalnız Yapaycı yazar; kendi sürümün için **Fork**'a bas. Gabarito ve Jersey 15 yazı tipleri SIL OFL, ikonların bir bölümü Lucide (ISC), WebView2 dosyaları Microsoft lisanslıdır; lisansları yanlarında durur.
 
 ---
 

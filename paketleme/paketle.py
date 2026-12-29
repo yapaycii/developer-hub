@@ -10,7 +10,7 @@ from pathlib import Path
 UYG = Path(__file__).resolve().parents[1]
 HEDEF = UYG.parent / '_paketler' / 'Developer-Hub.zip'
 DISARIDA = ('paketleme/', 'README.md', 'BAGLANTI.md', 'test', '.git')  # yalnız depoda
-GEREKLI = ('Developer Hub.exe', 'BENIOKU.txt', 'CLAUDE.md', 'LICENSE', *('uygulama/' + d for d in ('server.js', 'surum.json', 'kur.ps1', 'guncelle.ps1', 'kaldir.ps1', 'pencere/pencere.json', 'pencere/Microsoft.Web.WebView2.Core.dll', 'pencere/WebView2Loader.dll', 'pencere/WebView2-LICENSE.txt')))
+GEREKLI = ('Developer Hub.exe', 'BENIOKU.txt', 'CLAUDE.md', 'LICENSE', *('uygulama/' + d for d in ('public/lucide-LICENSE.txt', 'server.js', 'surum.json', 'kur.ps1', 'guncelle.ps1', 'kaldir.ps1', 'pencere/pencere.json', 'pencere/Microsoft.Web.WebView2.Core.dll', 'pencere/WebView2Loader.dll', 'pencere/WebView2-LICENSE.txt')))
 
 c = subprocess.run(['git', 'ls-files', '-z'], cwd=UYG, capture_output=True, check=True).stdout.decode('utf-8')
 L = sorted(g for g in c.split('\0') if g and not g.startswith(DISARIDA))
