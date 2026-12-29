@@ -1,0 +1,33 @@
+// node test-ofis.js : kayıt okumayı sahte bir .claude klasöründe sınar.
+const fs = require('fs'), os = require('os'), path = require('path'), assert = require('assert'); const { Ofis, program, odalar, odaKur, ORTAK } = require('./uygulama/ofis.js');
+const k = fs.mkdtempSync(path.join(os.tmpdir(), 'ofis-')), id = 'aaaaaaaa-1111', L = `projects/p/${id}.jsonl`, yaz = (y, v) => { y = path.join(k, y); fs.mkdirSync(path.dirname(y), { recursive: true }); fs.writeFileSync(y, typeof v === 'string' ? v : JSON.stringify(v)); }, ek = (...v) => fs.appendFileSync(path.join(k, L), v.map(x => JSON.stringify(x) + '\n').join(''));
+const T = '2026-01-01T00:00:00Z', cagri = (i, name, input) => ({ type: 'call-started', toolUseId: i, name, input, timestamp: T }), sonuc = i => ({ type: 'user', timestamp: T, message: { content: [{ type: 'tool_result', tool_use_id: i }] } });
+const durum = s => yaz('sessions/7.json', { pid: 7, sessionId: id, cwd: 'D:\\İşler\\site ğ', name: 'gizli başlık', status: s, statusUpdatedAt: 5 });
+let canli = true, liste = []; const o = new Ofis(k, () => canli), bir = () => o.kisiler(liste)[0], es = (a, b, m = 'farklı') => assert.deepEqual(a, b, m + ': ' + JSON.stringify(a)), bak = (t, n) => es([bir().tur, bir().ne], [t, n]);
+
+es(o.kisiler(), [], 'klasör yokken boş'); durum('busy'); bak('dusun', ''); yaz(L, ''); bak('dusun', ''); es([bir().proje, bir().oda], ['site ğ', ORTAK]);
+// Gizlilik: yalnız program adı ve dosya adı çıkar
+ek(cagri('1', 'Bash', { command: 'cd /d/x && ANAHTAR=gizli-1 curl -H "gizli-2"', description: 'gizli açıklama' })); bak('kos', 'curl');
+ek({ type: 'assistant', message: { content: [{ type: 'text', text: 'gizli söz' }, null, { type: 'tool_use', id: '1', name: 'Bash', input: {} }] } }, sonuc('1')); bak('dusun', ''); es(bir().son.length, 1);
+ek(cagri('w', 'WebSearch', { query: 'gizli arama' })); bak('ara', ''); ek(sonuc('w'), cagri('m', 'mcp__a__gizli_arac', {})); bak('arac', ''); ek(sonuc('m'));
+es(program('gizli-anahtar-123'), ''); es(program('"C:\\Program Files\\nodejs\\node.exe" x.js'), 'node'); es(program("A='b c' git push"), 'git'); es(program('cat a | grep x'), 'cat'); es(program('ls; npm test'), 'npm');
+// Yarım satır, bozuk satır, yarıda kesilen iş, dev satır
+const s = JSON.stringify(cagri('2', 'Edit', { file_path: 'C:\\a\\ğ.js', new_string: 'gizli' })) + '\n'; fs.appendFileSync(path.join(k, L), 'bozuk{\nnull\n' + s.slice(0, 40)); bak('dusun', ''); fs.appendFileSync(path.join(k, L), s.slice(40)); bak('yaz', 'ğ.js');
+ek({ type: 'user', timestamp: T, message: { content: 'gizli istek' } }); bak('dusun', '');
+ek(cagri('2b', 'Read', { file_path: 'x' })); bak('oku', 'x'); ek({ type: 'x', v: 'ğ'.repeat(4e5) }, cagri('3', 'Bash', { command: 'npm test' })); bak('kos', 'npm'); ek(sonuc('3')); assert.notEqual(bir().ne, 'x', 'atlanan yerdeki iş açık kalmaz');
+// Bekleme: yalnız Claude'un kendi durumu ya da açık soru; uzun komut beklemek değildir
+ek(cagri('4', 'Bash', { command: 'node uzun.js' })); es(bir().durum, 'calisiyor', 'bir yıldır süren komut'); durum('waiting'); es([bir().durum, bir().tur, bir().bas], ['soruyor', 'sor', 5]); durum('busy'); ek(sonuc('4'), cagri('5', 'AskUserQuestion', { questions: ['gizli'] })); es(bir().durum, 'soruyor'); ek(sonuc('5')); durum('idle'); es([bir().durum, bir().tur], ['bosta', 'bitti']);
+// Odalar listeden gelir
+const L_ = [['hedef-adalari', 'Hedef Adaları', 'uygulamalar/hedef-adalari'], ['nereye-gitti', 'Nereye Gitti', 'uygulamalar/nereye-gitti'], ['adabar', 'AdaBar', 'uygulamalar/adabar', 'uygulamalar/gorev-adasi'], ['finito', 'Finito', 'uygulamalar/finito', 'uygulamalar/cayci'], ['developer-hub', 'Developer Hub', 'uygulamalar/developer-hub', 'uygulamalar/piksel-ofis']].map(([id, ad, ...klasor]) => ({ id, ad, klasor })), R = odaKur(L_), od = s => odalar(s, R); liste = L_;
+es(od('D:\\Proje\\uygulamalar\\gorev-adasi\\a.cs'), ['adabar']); es(od('D:/Uygulamalar/Hedef Adaları/x'), ['hedef-adalari']); es(od('uygulamalar/cayci/x hedef-adalari'), ['finito']); es(od('kanal/taslaklar/finito-x.html'), ['finito']); es(od('hafiza/DIZIN.md'), []); es(od('D:\\Proje\\site\\hedef-adalari.html'), [ORTAK]);
+es(od('uygulamalar/adabar-yedek/a'), ['adabar'], 'klasör değil ama ad geçiyor'); es(odalar('D:/İş/Çağrı Merkezi/a.js', odaKur([{ id: 'cagri-merkezi', ad: 'Çağrı Merkezi', klasor: ['D:\\İş\\Çağrı Merkezi'] }])), ['cagri-merkezi'], 'Türkçe harfli tam yol'); es(odalar('uygulamalar/a/b', odaKur([{ id: 'a', ad: 'A', klasor: ['uygulamalar/a'] }])), ['a'], 'kısa ad yalnız klasöründen bulunur'); es(odalar('bir a harfi', odaKur([{ id: 'a', ad: 'A', klasor: [] }])), []);
+durum('busy'); ek(cagri('6', 'Edit', { file_path: 'D:\\Proje\\uygulamalar\\nereye-gitti\\a.js' })); es(bir().oda, 'nereye-gitti'); ek(cagri('7', 'Read', { file_path: 'D:\\Proje\\uygulamalar\\cayci\\a.cs' })); es(bir().oda, 'nereye-gitti', 'bir bakışla oda değişmez'); ek(cagri('8', 'Write', { file_path: 'D:\\Proje\\uygulamalar\\cayci\\a.cs' }), cagri('8b', 'Write', { file_path: 'D:\\Proje\\uygulamalar\\cayci\\b.cs' })); es(bir().oda, 'finito');
+for (let i = 0; i < 9; i++) ek(cagri('c' + i, 'Bash', { command: 'cd /d/Proje/uygulamalar/piksel-ofis && cat ../cayci/a > x <<E\nuygulamalar/hedef-adalari' }), sonuc('c' + i)); es(bir().oda, 'developer-hub', 'cd ile gidilen klasör sayılır');
+liste = [...L_, { id: 'yeni', ad: 'Yeni Şey', klasor: ['uygulamalar/yeni-sey'] }]; ek(...[1, 2, 3, 4, 5].flatMap(n => [cagri('y' + n, 'Write', { file_path: 'D:/Proje/uygulamalar/yeni-sey/a' }), sonuc('y' + n)])); es(bir().oda, 'yeni', 'listeye eklenen işin odası'); liste = L_; es(bir().oda, ORTAK, 'listeden çıkınca Ortak masa');
+// Alt ajan
+const a = `projects/p/${id}/subagents/agent-b1`; yaz(a + '.jsonl', JSON.stringify(cagri('9', 'WebFetch', { url: 'https://gizli' })) + '\n'); yaz(a + '.meta.json', { description: 'gizli iş' }); const y = o.kisiler(liste)[1]; es([y.ust, y.tur, y.oda], [id, 'ara', ORTAK], 'yolu olmayan alt ajan yöneticisinin odasında');
+assert(!/gizli/.test(JSON.stringify(o.kisiler())), 'gizli içerik sızdı'); yaz(a + '.meta.json', { finished: true }); es(o.kisiler().length, 1);
+// Bozuk oturum dosyaları, silinen kayıt, kapanan Claude, yeniden başlatmadan kalan dosya
+yaz('sessions/7.json', '{"pid":7,'); es(o.kisiler().length, 1, 'yarım yazılan dosyada kişi kaybolmaz'); durum('busy'); yaz('sessions/8.json', 'bozuk{'); yaz('sessions/9.json', { pid: 9, sessionId: '../../x' }); yaz('sessions/10.json', { pid: 10, sessionId: 'bbbbbbbb-2', status: 'busy', startedAt: 1 }); es(o.kisiler().length, 1);
+fs.unlinkSync(path.join(k, L)); es(o.kisiler().length, 1); canli = false; es(o.kisiler(), []); es(o.izler.size, 0);
+fs.rmSync(k, { recursive: true }); console.log('hepsi geçti');

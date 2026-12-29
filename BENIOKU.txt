@@ -1,0 +1,57 @@
+﻿DEVELOPER HUB
+=============
+
+Claude ile yaptığın projeleri tek listede gösterir: en son ne yapıldı,
+sırada ne var, iş sende mi Claude'da mı. Ofis görünümünde o an çalışan
+Claude'larını, Stüdyo'da videolarını görürsün.
+
+ÖNCE: Bu klasörü zip'ten çıkar (örneğin masaüstüne sürükle).
+
+
+KURULUM
+-------
+"Developer Hub" dosyasına çift tıkla. Node.js yoksa kurmayı teklif eder.
+İlk açılışta masaüstüne ve Başlat menüsüne kısayolunu kendisi koyar.
+İngilizce açılır; Türkçe için sağ üstteki Ayarlar'a bas.
+
+Windows "bilgisayarınızı korudu" derse: "Ek bilgi" > "Yine de çalıştır".
+Dosyalar imzasız olduğu için bu uyarı çıkabilir.
+
+
+İLK PROJEN
+----------
+Ekle'ye bas, proje klasörünün yolunu yapıştır. Yapılan işler git
+geçmişinden kendiliğinden gelir.
+
+Sıradaki işleri Claude yazsın istersen ona bir kez şunu söyle:
+"Bir işi bitirince Developer Hub klasöründeki CLAUDE.md dosyasına göre
+listemi güncelle."
+
+
+GİZLİLİK
+--------
+Her şey bu bilgisayarda, bu klasördeki "veri" klasöründe durur. Ofis için
+Claude Code'un bilgisayarındaki kayıtları okunur; mesajların ekrana gelmez
+ve hiçbir yere gönderilmez. İnternetten yalnız GitHub'daki açık sürüm
+numaralarına bakılır.
+
+
+GÜNCELLEME VE KALDIRMA
+----------------------
+Yeni sürüm çıkınca üstte yeşil "Güncelle" düğmesi görünür.
+Kaldırmak için: Ayarlar > Uygulamayı kaldır.
+
+
+ENGLISH
+=======
+See all the projects you build with Claude in one list: what was done last,
+what is next, and whose turn it is. Extract this folder from the zip first,
+then double-click "Developer Hub". It offers to install Node.js if needed and
+adds its own shortcuts. Click Add and paste the path of a project folder.
+
+To let Claude keep the list up to date, tell it once: "When you finish a task,
+update my list as described in CLAUDE.md in the Developer Hub folder."
+
+Everything stays on this computer, in the "veri" folder. To remove the app:
+Settings > Uninstall the app. If Windows says it protected your PC:
+"More info" > "Run anyway".

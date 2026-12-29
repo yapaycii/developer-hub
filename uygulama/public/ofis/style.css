@@ -1,0 +1,56 @@
+@font-face{font-family:"Jersey 15";src:url(jersey15-latin.woff2);font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:"Jersey 15";src:url(jersey15-latin-ext.woff2);font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
+/* Çevresi ortak tasarım (/tema.css); piksel yazı yalnız ofisin içindeki tabelalarda. */
+:root{--ink:var(--y-murekkep);--px:"Jersey 15",var(--y-yazi)}
+.y *{min-width:0}.y{overflow-x:clip}.y :is(p,ul,dl,dd,h3){margin:0;padding:0}ul{list-style:none}h3{font-size:15px;font-weight:500}
+main{max-width:1560px;margin:auto;padding:0 var(--y-pay) 24px}
+header{display:flex;align-items:end;gap:6px 24px;flex-wrap:wrap;margin-bottom:16px}
+#sum{min-height:1.5em;flex:1 1 240px;color:var(--y-soluk)}
+#work{display:grid;grid-template-columns:auto minmax(280px,1fr);gap:20px;align-items:stretch}
+#stage{position:relative;justify-self:center;align-self:start;touch-action:manipulation}
+canvas{display:block;image-rendering:pixelated}
+#stage button{position:absolute;left:0;top:0}
+.y .sign{font:400 clamp(17px,1.6vw,20px)/.9 var(--px);background:var(--y-zemin)!important;border:2px solid var(--ink)!important;padding:2px 6px;white-space:nowrap}
+#stage .sign{overflow:hidden;text-overflow:ellipsis}
+.sign::after{content:"";position:absolute;inset:-9px -8px -14px}
+.sign:hover,.sign[aria-pressed=true]{background:var(--y-lime)!important}
+.who{z-index:2}
+.who span{position:absolute;left:50%;top:100%;transform:translate(-50%,-6px);font:400 18px/1 var(--px);background:var(--ink);color:#fff;padding:3px 6px;opacity:0;pointer-events:none}
+.who:hover span,.who:focus-visible span,.who[aria-pressed=true] span{opacity:1}
+.who[aria-pressed=true] span{background:var(--y-lime);color:var(--ink)}
+#panel{background:var(--y-kart);border-radius:var(--y-r-kart);padding:16px 18px;display:flex;flex-direction:column;gap:14px;position:relative}
+.top{display:flex;gap:14px;align-items:center;padding-right:40px}
+.top canvas{width:72px;height:72px;border-radius:var(--y-r);flex:none}
+.now{font-size:15px;font-weight:500}
+code{font:14px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+#log li,#room li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--y-cizgi);font-size:14px}
+#log time{white-space:nowrap;font-variant-numeric:tabular-nums}
+.fine{font-size:13px;color:var(--y-soluk)}
+#shut{position:absolute;right:6px;top:6px;width:44px;height:44px;font-size:24px}
+#staff{background:var(--y-kart);border-radius:var(--y-r-kart);padding:4px 16px;margin-top:var(--y-ara);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:0 24px}
+#staff button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;min-height:52px;padding:6px 0;border-top:1px solid var(--y-cizgi)}
+#staff button:hover b,#staff [aria-pressed=true] b{text-decoration:underline;text-underline-offset:3px}
+#staff li:first-child button{border-top:0}
+#staff canvas{width:36px;height:36px;flex:none}
+#staff small{display:block;font-size:13px;line-height:1.3;color:var(--y-soluk)}
+#staff i{margin-left:auto}
+footer{margin-top:16px;font-size:13px;color:var(--y-soluk);max-width:70ch}
+@media(max-width:959px){
+ #work{display:block}#stage{margin:auto}
+ #panel{position:fixed;z-index:9;left:8px;right:8px;bottom:8px;max-width:560px;margin:auto;max-height:52vh;overflow:auto;padding:14px;gap:10px;box-shadow:0 0 0 100vmax #1c1b1800}
+ #panel.none{display:none}main.open{padding-bottom:54vh}
+}
+@media(min-width:960px){#shut{display:none}
+ main{height:100dvh;display:flex;flex-direction:column;padding:0 var(--y-pay) 10px}
+ header{margin-bottom:10px}footer{margin-top:10px;max-width:none}
+ #work{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+ #stage.kay{max-height:100%;overflow:auto}
+ #yan{display:flex;flex-direction:column;gap:var(--y-ara);min-height:0}
+ #staff{margin:0;flex:0 1 auto;max-height:45%;overflow:auto;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:0 16px}
+ #staff button{min-height:44px;padding:3px 0}#staff canvas{width:32px;height:32px}
+ #panel{flex:1;min-height:0;overflow:auto;padding:14px;gap:10px}
+ .top{padding-right:0}.top canvas{width:56px;height:56px}
+}
+@media(max-width:560px){#staff{grid-template-columns:1fr 1fr;gap:0 14px}#staff button{flex-wrap:wrap}#staff button span{flex:1}header{margin-bottom:12px}}
+#room span{flex:1}
+#log span{overflow-wrap:anywhere}
