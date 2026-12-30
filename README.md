@@ -13,7 +13,9 @@ Claude ile yaptığın projeleri tek listede gösterir: en son ne yapıldı, sı
 3. **Developer Hub** dosyasına çift tıkla. Node.js yoksa kurmayı teklif eder. İlk açılışta masaüstüne ve Başlat menüsüne kısayolunu koyar.
 4. **Ekle**'ye bas ve proje klasörünün yolunu yapıştır.
 
-Uygulama İngilizce açılır, dili sağ üstteki Ayarlar'dan değişir. Windows "bilgisayarınız korundu" derse **Ek bilgi**'ye, sonra **Yine de çalıştır**'a tıkla. Mac'te denenmedi.
+Bu paket baştan sona Türkçedir. İngilizce paket ayrı dosyadır: [Developer-Hub-English.zip](https://github.com/yapaycii/developer-hub/releases/latest/download/Developer-Hub-English.zip). Dil Ayarlar'dan da değişir; güncelleme dilini ve verilerini değiştirmez.
+
+Windows "bilgisayarınız korundu" derse **Ek bilgi**'ye, sonra **Yine de çalıştır**'a tıkla. Mac'te denenmedi.
 
 ## Listeyi Claude güncellesin
 
@@ -40,7 +42,7 @@ Kod [MIT lisanslı](LICENSE): kendi bilgisayarında değiştirebilir, kendi sür
 
 See all the projects you build with Claude in one list: what was done last, what is next, and whose turn it is. The Office view shows your running Claude Code sessions as pixel people at their desks, and Studio tracks your videos from idea to release.
 
-**[Download Developer-Hub.zip](https://github.com/yapaycii/developer-hub/releases/latest/download/Developer-Hub.zip)**, unzip it and double-click **Developer Hub**. It offers to install Node.js if needed. Then click **Add** and paste the path of a project folder. Everything stays on your computer. Windows only for now.
+**[Download Developer-Hub-English.zip](https://github.com/yapaycii/developer-hub/releases/latest/download/Developer-Hub-English.zip)**, unzip it and double-click **Developer Hub**. It offers to install Node.js if needed. Then click **Add** and paste the path of a project folder. Everything stays on your computer. Windows only for now.
 
 To let Claude keep the list up to date, tell it once: "When you finish a task, update my list as described in CLAUDE.md in the Developer Hub folder."
 

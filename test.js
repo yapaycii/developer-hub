@@ -79,7 +79,7 @@ s.stdout.once('data', async () => {
     let L = await at('/api/isler'), a = L.find(i => i.id === 'x');
     assert.equal(a.surum, '2.3.4'); assert.equal(a.kirli, 1); assert.equal(a.durum.tur, 'yayindegil'); assert.equal(a.yapilan[0].is, 'Şekil\tsekmeli <b>'); assert.equal(a.sira[1].kim, 'sen');
     assert.match(L.find(i => i.id === 'bozuk').hata, /yazımı bozuk/); assert.deepEqual(await at('/api/adaylar'), ['videolar/2026-01-01_deney', 'videolar/2026-01-02_ilk-video']); assert.ok(Array.isArray(await at('/ofis/api/ofis'))); assert.deepEqual((await at('/ofis/api/odalar')).map(o => o.id), ['x']); assert.equal((await fetch(A + '/ofis/')).status, 200);
-    // Dil: içinde iş olan eski kurulum Türkçe kalır, seçim sunucuda durur ve sayfaya yazılır, tanınmayan değer yazılmaz.
+    // Dil: ilk açılışta paketin dili yazılır, seçim sunucuda durur ve sayfaya yazılır, tanınmayan değer yazılmaz.
     const html = async y => (await (await fetch(A + y)).text()).match(/<html[^>]*>/)[0]; assert.match(await html('/'), /lang="tr" data-gorunum="hepsi"/);
     await at('/api/ayar', { dil: 'en', gorunum: 'ofis' }); await at('/api/ayar', { dil: '"><b>' }); assert.match(await html('/'), /lang="en" data-gorunum="ofis"/); assert.match(await html('/ofis/'), /lang="en"/); assert.equal((await at('/api/isler')).length, 2);
     a = x(await at('/api/is', { id: 'x', islem: 'bitir', is: 'bir' })); assert.equal(a.sira.length, 1); assert.equal(a.yapilan[0].is, 'bir');

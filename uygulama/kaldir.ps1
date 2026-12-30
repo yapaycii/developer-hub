@@ -26,7 +26,7 @@ foreach ($l in (Join-Path $baslat $ad), (Join-Path $masa $ad)) {
 }
 $kurulu = Join-Path $Kayit 'kurulu.txt'
 if ((Test-Path -LiteralPath $kurulu) -and [IO.File]::ReadAllText($kurulu).Trim() -eq $Exe) { Kutuya $Kayit }
-$dosyalar = 'uygulama', ([IO.Path]::GetFileName($Exe)), 'BENIOKU.txt', 'CLAUDE.md', 'LICENSE'
+$dosyalar = 'uygulama', ([IO.Path]::GetFileName($Exe)), 'BENIOKU.txt', 'CLAUDE.md', 'LISANS.txt', 'LICENSE'
 if ($VeriDe) { $dosyalar += 'veri' }
 foreach ($d in $dosyalar) { Kutuya (Join-Path $Kok $d) }
 if (-not (Get-ChildItem -LiteralPath $Kok -Force)) { Kutuya $Kok }

@@ -1,6 +1,6 @@
 ﻿# Developer Hub: bilgisayarda Node.js yoksa "Developer Hub.exe" bunu açar. Sormadan bir şey kurmaz.
 $ErrorActionPreference = 'Stop'
-$tr = (Get-UICulture).Name -like 'tr*'
+$tr = $true  # İngilizce paketin betikleri ../ortak/iki_dil.py ile üretilir
 function M($t, $e) { if ($tr) { $t } else { $e } }
 function Sor($t, $e) { (Read-Host ((M $t $e) + (M ' (E/H)' ' (Y/N)'))) -match '^\s*(e|y|evet|yes)' }
 function Bitir($kod) { Read-Host (M 'Kapatmak için Enter''a bas' 'Press Enter to close') | Out-Null; exit $kod }

@@ -22,14 +22,14 @@ const DR=k=>'y-d-'+(k=='sor'?'dikkat':k=='bitti'?'pasif':'surer'); // ortak duru
 const is=s=>s.ne&&NE[s.tur]?NE[s.tur](s.ne):s.tur=='sor'?['Cevabını ya da iznini bekliyor','Waiting for your answer or permission']:s.tur=='bitti'?['İşini bitirdi, çay içiyor','Finished, having tea']:KIND[s.tur]||KIND.arac;
 
 /* ---- çalışanlar: adı ve görünüşü oturumun kimliğinden gelir, sayfa yenilenince değişmez ---- */
-const YUZ=[['Ataş','#f1c39b','#5a3522','#e8543f','bun'],['Kalem','#c98b5e','#221a18','#2f7fd1','short','gl'],['Pergel','#f5d2b3','#d98a2b','#2c9c77','long'],['Silgi','#8a5a3c','#1f1a1c','#f3f0e6','curly'],['Raptiye','#eab58c','#8b2f2a','#f0c02e','cap'],['Cetvel','#d9a071','#d8d3c8','#6b4a9a','short','hp'],['Delgeç','#f1c39b','#2c4b6e','#ff8f3c','long','gl'],
- ['Zımba','#c98b5e','#5a3522','#4ecac0','curly'],['Defter','#f5d2b3','#221a18','#c9477a','bun','gl'],['Makas','#8a5a3c','#1f1a1c','#d7f04a','short'],['Bant','#eab58c','#d98a2b','#4a6a86','cap'],['Fırça','#d9a071','#8b2f2a','#f3f0e6','long','hp'],['Tebeşir','#f1c39b','#d8d3c8','#2c9c77','curly','gl'],['Zarf','#8a5a3c','#221a18','#e8543f','cap'],['Mühür','#f5d2b3','#5a3522','#6b4a9a','short','gl'],['Gönye','#c98b5e','#2c4b6e','#f0c02e','bun'],['İletki','#eab58c','#221a18','#2f7fd1','long'],['Sünger','#d9a071','#1f1a1c','#ff8f3c','curly','hp'],['Kaşe','#f1c39b','#8b2f2a','#48515c','bun','hp'],['Ajanda','#8a5a3c','#1f1a1c','#c3dc3c','long']];
+const YUZ=[[['Ataş','Clip'],'#f1c39b','#5a3522','#e8543f','bun'],[['Kalem','Pencil'],'#c98b5e','#221a18','#2f7fd1','short','gl'],[['Pergel','Compass'],'#f5d2b3','#d98a2b','#2c9c77','long'],[['Silgi','Eraser'],'#8a5a3c','#1f1a1c','#f3f0e6','curly'],[['Raptiye','Pin'],'#eab58c','#8b2f2a','#f0c02e','cap'],[['Cetvel','Ruler'],'#d9a071','#d8d3c8','#6b4a9a','short','hp'],[['Delgeç','Punch'],'#f1c39b','#2c4b6e','#ff8f3c','long','gl'],
+ [['Zımba','Stapler'],'#c98b5e','#5a3522','#4ecac0','curly'],[['Defter','Notebook'],'#f5d2b3','#221a18','#c9477a','bun','gl'],[['Makas','Scissors'],'#8a5a3c','#1f1a1c','#d7f04a','short'],[['Bant','Tape'],'#eab58c','#d98a2b','#4a6a86','cap'],[['Fırça','Brush'],'#d9a071','#8b2f2a','#f3f0e6','long','hp'],[['Tebeşir','Chalk'],'#f1c39b','#d8d3c8','#2c9c77','curly','gl'],[['Zarf','Envelope'],'#8a5a3c','#221a18','#e8543f','cap'],[['Mühür','Stamp'],'#f5d2b3','#5a3522','#6b4a9a','short','gl'],[['Gönye','Triangle'],'#c98b5e','#2c4b6e','#f0c02e','bun'],[['İletki','Protractor'],'#eab58c','#221a18','#2f7fd1','long'],[['Sünger','Sponge'],'#d9a071','#1f1a1c','#ff8f3c','curly','hp'],[['Kaşe','Marker'],'#f1c39b','#8b2f2a','#48515c','bun','hp'],[['Ajanda','Planner'],'#8a5a3c','#1f1a1c','#c3dc3c','long']];
 let A=[],ilk=true,kopuk=false;
 const cur=a=>({k:a.tur});
 function yeni(id){let h=0;for(const c of id)h=(h*31+c.charCodeAt())>>>0;const n=YUZ.length;let i=h%n,tur=0;
  for(let d=0;A.some(a=>a.i==i);d++)i=d<n?(h+d+1)%n:n+d-n; // yirmiden çoksa aynı yüzler numarayla sürer
  tur=i/n|0;const[ad,skin,hair,top,st,ek]=YUZ[i%n];
- return{id,i,n:ad+(tur?' '+(tur+1):''),skin,hair,top,st,gl:ek=='gl',hp:ek=='hp',path:[],at:KAPI,to:KAPI,seat:null,rest:null}}
+ return{id,i,n:t(ad)+(tur?' '+(tur+1):''),skin,hair,top,st,gl:ek=='gl',hp:ek=='hp',path:[],at:KAPI,to:KAPI,seat:null,rest:null}}
 
 /* ---- piksel karakterler ---- */
 const FR=["....hhhhhh....","...hhhhhhhh...","..hhhhhhhhhh..","..hhhsssshhh..","..hhsssssshh..","..hssssssssh..","..hsessssesh..","..ssessssess..","...ssssssss...","....ssSSss....","...cccccccc...","..cccccccccc..","..cCccccccCc..","..cCccccccCc..","..sCccccccCs..","...cccccccc..."];

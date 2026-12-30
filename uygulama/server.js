@@ -14,14 +14,15 @@ const studyo = require('./studyo.js')({ veri: VERI, kok: KOK });
 // Kodun hali: güncellenmiş program açılınca arkada kalan eskisinin yerine geçer.
 const KOD = fs.readdirSync(__dirname).filter(f => f.endsWith('.js')).map(f => fs.statSync(path.join(__dirname, f)).mtimeMs).join();
 
-// Dil ve son görünüm. Kayıt yoksa: içinde iş olan eski kurulum Türkçe görüyordu, öyle kalır; yeni kurulum İngilizce başlar.
+// Dil ve son görünüm. İlk açılışta paketin dili yazılır (İngilizce pakette 'en' olur, paketle.py).
+const ILKDIL = 'tr';
 const AYAR = path.join(VERI, '_ayar.json');
 function ayarOku() { try { return JSON.parse(fs.readFileSync(AYAR, 'utf8')); } catch { return {}; } }
 function ayarYaz(g) {
   const v = ayarOku(); if (['en', 'tr'].includes(g.dil)) v.dil = g.dil; if (['hepsi', 'ofis'].includes(g.gorunum)) v.gorunum = g.gorunum;
   fs.writeFileSync(AYAR + '.tmp', JSON.stringify(v) + '\n'); fs.renameSync(AYAR + '.tmp', AYAR);
 }
-if (!fs.existsSync(AYAR)) ayarYaz({ dil: fs.readdirSync(VERI).some(f => f.endsWith('.json')) || fs.existsSync(path.join(VERI, 'studyo', 'kayit.json')) ? 'tr' : 'en' });
+if (!fs.existsSync(AYAR)) ayarYaz({ dil: ILKDIL });
 
 const hata = (m, kod = 400) => Object.assign(new Error(m), { kod });
 const ID = /^[a-z0-9-]{1,60}$/, dosya = id => { if (!ID.test(id)) throw hata('Bulunamadı', 404); return path.join(VERI, id + '.json'); };
@@ -97,7 +98,7 @@ const kurulu = () => WIN && fs.existsSync(EXE) && !fs.existsSync(path.join(UYG, 
 async function guncellemeBak(taze) {
   if (!kurulu()) return { surum: SURUM, kurulu: false, yeni: null };
   if (taze) tazele(); const y = await yayin(DEPO); if (taze && sorulamadi(DEPO)) throw hata('Güncelleme bilgisi alınamadı. İnternet bağlantını kontrol et ya da bir saat sonra yeniden dene.', 502);
-  return { surum: SURUM, kurulu: true, yeni: y && /^\d+\.\d+\.\d+$/.test(y.surum) && yeniMi(y.surum, SURUM) ? { surum: y.surum, notlar: y.not || '' } : null };
+  return { surum: SURUM, kurulu: true, yeni: y && /^\d+\.\d+\.\d+$/.test(y.surum) && yeniMi(y.surum, SURUM) ? { surum: y.surum, notlar: (ayarOku().dil === 'en' && y.notEn) || y.not || '' } : null };
 }
 // Betik uygulamayla birlikte kapanmasın diye Start-Process ile ayrı açılır; yollar ortam değişkeninden gelir.
 const betik = (ps, ek, env) => new Promise((tamam, red) => spawn('powershell.exe', ['-NoProfile', '-Command', `Start-Process powershell.exe -WindowStyle Hidden -ErrorAction Stop -WorkingDirectory $env:TEMP -ArgumentList ('-NoProfile -ExecutionPolicy Bypass -File "{0}" -Kok "{1}" -Port ${PORT}${ek}' -f $env:DH_PS, $env:DH_KOK, $env:DH_A, $env:DH_B)`], { stdio: 'ignore', windowsHide: true, env: { ...process.env, DH_PS: ps, DH_KOK: path.resolve(UYG), ...env } })
@@ -164,7 +165,7 @@ const sunucu = http.createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': TUR[path.extname(f).toLowerCase()], 'Cache-Control': 'no-cache', 'Content-Security-Policy': CSP, 'X-Content-Type-Options': 'nosniff' });
     // Sayfa ilk çizimden doğru dilde açılsın diye ayar sayfanın içine yazılır.
     if (!f.endsWith('index.html')) return res.end(fs.readFileSync(f)); const y = ayarOku();
-    res.end(fs.readFileSync(f, 'utf8').replace('<html lang="en"', `<html lang="${y.dil === 'tr' ? 'tr' : 'en'}" data-gorunum="${y.gorunum === 'ofis' ? 'ofis' : 'hepsi'}"`));
+    res.end(fs.readFileSync(f, 'utf8').replace('<html lang="tr"', `<html lang="${y.dil === 'en' ? 'en' : 'tr'}" data-gorunum="${y.gorunum === 'ofis' ? 'ofis' : 'hepsi'}"`));
   } catch (e) {
     if (res.headersSent || res.destroyed) return;
     if (!e.kod || typeof e.kod !== 'number') console.error(e); json({ hata: typeof e.kod === 'number' ? e.message : 'Bir şey ters gitti. Yeniden dene.', simdi: e.simdi }, typeof e.kod === 'number' ? e.kod : 500);

@@ -30,7 +30,8 @@ async function sor(ad, e) {
   let tamam = false;
   try {
     const r = await fetch(`https://api.github.com/repos/${ad}/releases/latest`, { headers: { 'User-Agent': 'developer-hub', Accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(5000) });
-    if (r.ok) { const j = await r.json(); e.y = { surum: String(j.tag_name).replace(/^v/, ''), an: Date.parse(j.published_at), not: String(j.body || '').split('\n---')[0].trim().slice(0, 600) }; tamam = true; } else if (r.status === 404) { e.y = { surum: '', an: 0 }; tamam = true; }
+    if (r.ok) { const j = await r.json(); const N = String(j.body || '').replace(/\r/g, '').split(/\n---+[ \t]*\n/).map(s => s.replace(/^\s*\*\*English:?\*\*:?/, '').trim().slice(0, 600)); // önce Türkçe, en sonda İngilizce
+      e.y = { surum: String(j.tag_name).replace(/^v/, ''), an: Date.parse(j.published_at), not: N[0], ...(N[1] ? { notEn: N.at(-1) } : {}) }; tamam = true; } else if (r.status === 404) { e.y = { surum: '', an: 0 }; tamam = true; }
   } catch { }
   e.hata = !tamam; e.sorulan = Date.now(); e.sonra = e.sorulan + (tamam ? 60 : 10) * DK;
   if (kayit) try { fs.writeFileSync(kayit, JSON.stringify(Object.fromEntries([...yayinlar].map(([a, { y, sorulan, sonra }]) => [a, { y, sorulan, sonra }])))); } catch { }

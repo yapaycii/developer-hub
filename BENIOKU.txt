@@ -12,7 +12,6 @@ KURULUM
 -------
 "Developer Hub" dosyasına çift tıkla. Node.js yoksa kurmayı teklif eder.
 İlk açılışta masaüstüne ve Başlat menüsüne kısayolunu kendisi koyar.
-İngilizce açılır; Türkçe için sağ üstteki Ayarlar'a bas.
 
 Windows "bilgisayarınızı korudu" derse: "Ek bilgi" > "Yine de çalıştır".
 Dosyalar imzasız olduğu için bu uyarı çıkabilir.
@@ -40,18 +39,3 @@ GÜNCELLEME VE KALDIRMA
 ----------------------
 Yeni sürüm çıkınca üstte yeşil "Güncelle" düğmesi görünür.
 Kaldırmak için: Ayarlar > Uygulamayı kaldır.
-
-
-ENGLISH
-=======
-See all the projects you build with Claude in one list: what was done last,
-what is next, and whose turn it is. Extract this folder from the zip first,
-then double-click "Developer Hub". It offers to install Node.js if needed and
-adds its own shortcuts. Click Add and paste the path of a project folder.
-
-To let Claude keep the list up to date, tell it once: "When you finish a task,
-update my list as described in CLAUDE.md in the Developer Hub folder."
-
-Everything stays on this computer, in the "veri" folder. To remove the app:
-Settings > Uninstall the app. If Windows says it protected your PC:
-"More info" > "Run anyway".
