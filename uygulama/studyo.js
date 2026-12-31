@@ -176,7 +176,7 @@ module.exports = ({ veri, kok }) => {
       case 'kapakYazi': v().kapakYazi = kisalt(g.deger, 40); break;
       case 'acik': if (!PLAT.includes(g.alt)) throw hata('Bozuk istek'); (v().acik ||= {})[g.alt] = kisalt(g.deger, 5000); break;
       case 'tik': { const t = v().tik ||= {}, a = kisalt(g.alt, 200); if (!A.some(x => (x.kontrol || []).some(c => `${x.id}: ${c}` === a))) throw hata('Bozuk istek'); if (g.deger) t[a] = true; else delete t[a]; break; }
-      case 'baslik': { const b = dolu(g.deger, 100), w = v(), o = video(id, R[id], A); if (o.klasor && !o.basliklar.includes(b) && b !== o.ad) dosya = dosyaDegis(o.klasor, 'paket.md', m => yedekEkle(m || `# Paket: ${o.ad}\n`, temizMi(b, true))); else if (!o.klasor && !o.basliklar.includes(b)) (w.basliklar ||= []).push(b); w.baslik = b; break; }
+      case 'baslik': { const b = dolu(g.deger, 100), w = v(), o = video(id, R[id], A); if (o.klasor && !o.basliklar.includes(b) && b !== o.ad) dosya = dosyaDegis(o.klasor, 'paket.md', m => yedekEkle(m || `# Paket: ${o.ad}\n`, temizMi(b, true))); else if (!o.klasor && !o.basliklar.includes(b)) (w.basliklar ||= []).push(b); if (w.baslik && !o.basliklar.includes(w.baslik)) (w.basliklar ||= []).push(w.baslik); w.baslik = b; break; } // dosyada olmayan eski seçim listede kalır
       case 'shorts': { const w = v(), s = dolu(g.deger, 80), o = video(id, R[id], A); if (o.shorts.includes(s)) break; if (o.klasor) dosya = dosyaDegis(o.klasor, 'paket.md', m => shortsEkle(m || `# Paket: ${o.ad}\n`, temizMi(s, true, true))); else (w.shorts ||= []).push(s); break; }
       case 'duzelt': dosya = duzelt(k, id, v(), video(id, R[id], A), g); break;
       case 'gizle': v().gizli = true; break;

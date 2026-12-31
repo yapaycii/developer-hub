@@ -83,6 +83,7 @@ Her iş `veri/<kimlik>.json` dosyasıdır (git dışında); ekran 15 saniyede bi
 Videolar çalışma alanındaki `videolar/AAAA-AA-GG_ad/` klasörlerinden okunur (başka yerde değilse uygulamanın kendi klasöründe `videolar` aç) (`metin.md`, `kisa-metin.md` ya da `ses/` varsa). Başlık, kapak yazısı, açıklama ve kısa kesitler `paket.md` ile `kisa-paket.md` içinden, kapak `thumbnail/` içindeki en yeni görselden gelir.
 
 - **Metin**: tek yerdedir. Kısa video seçiliyken `kisa-metin.md`, uzun video seçiliyken `metin.md` görünür ve düzeltilir; öteki dosya olduğu gibi kalır. Seçilmediyse klasörde hangisi varsa o açılır.
+- **Açıklama**: başlık seçimi YouTube bölümündedir. Kısa videoda YouTube ile Shorts tek bölümdür (`kisa-paket.md` içindeki YouTube Shorts), uzun videoda YouTube'un kendi açıklaması `paket.md` içindedir.
 - **Video**: `cikti/` içindeki en yeni video, Video sekmesinden bilgisayarın kendi oynatıcısında ya da klasöründe açılır. Dosya kopyalanmaz.
 - **Düzenleme**: metin, başlık, kapak yazısı, açıklama ve Shorts sayfada düzeltilir, Kaydet o videonun dosyasına yazar. Yalnız değişen bölüm değişir. Her kayıttan önce dosyanın eski hali `veri/studyo/yedek/<video>/` içine kopyalanır. Dosya bu arada başka yerden değiştiyse üstüne yazmaz, iki hali gösterip sorar.
 - **Takvim**: Stüdyo bununla açılır, Masa yanındaki düğmededir. Yayının altında videonun adımı ve geciktiyse o yazar. Sende bekleyen işler takvimin altında da, Masa'nın üstünde de çıkar. Yayına basınca video üstte pencere olarak açılır; dışına, çarpıya ya da Esc'e basınca kapanır. Yayın sürüklenince yalnız kayıttaki günü değişir, klasör adı aynı kalır.
@@ -94,6 +95,6 @@ Videolar çalışma alanındaki `videolar/AAAA-AA-GG_ad/` klasörlerinden okunur
 ## Görünüm
 `tema.css`, `serit.js`, `ikonlar.js`, yazı tipi, simge ve `Developer Hub.exe` Yapaycı uygulamalarının ortak parçalarıdır, burada elle değiştirilmez. Uygulamanın kendi parçaları `uygulama/public/style.css` içindedir. Üst şerit sayfanın dışında durur ve yeniden çizilmez; kayan yer `#sayfa`dır.
 
-Durum renkleri yalnız küçük bir noktadır. İşler: yeşil yayında, lime yayında değil, mercan yayınlanmamış iş var, gri bilinmiyor. Ofis: turkuaz çalışıyor, mercan seni bekliyor, gri molada. Stüdyo: yeşil yayında, mercan gecikti, lime günü bugün. Ofisin ayrıntısı: [BAGLANTI.md](BAGLANTI.md).
+Durum renkleri yalnız küçük bir noktadır. İşler: yeşil yayında, lime yayında değil, mercan yayınlanmamış iş var, gri bilinmiyor. Ofis: turkuaz çalışıyor, mercan seni bekliyor, gri molada. Stüdyo: yeşil yayında, mercan gecikti, lime günü bugün; takvimde yayınlanan video soluk, ötekiler gök rengidir. Ofisin ayrıntısı: [BAGLANTI.md](BAGLANTI.md).
 
 Dil ve son görünüm `veri/_ayar.json` içindedir; sunucu ikisini sayfaya yazar. Ekran yazıları `dl('Türkçe', 'English')` ile iki dilde yazılır. Git deposundan çalışan kopya kendini güncellemez ve kaldırmaz.
