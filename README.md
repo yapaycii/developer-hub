@@ -83,9 +83,9 @@ Her iş `veri/<kimlik>.json` dosyasıdır (git dışında); ekran 15 saniyede bi
 Videolar çalışma alanındaki `videolar/AAAA-AA-GG_ad/` klasörlerinden okunur (başka yerde değilse uygulamanın kendi klasöründe `videolar` aç) (`metin.md`, `kisa-metin.md` ya da `ses/` varsa). Başlık, kapak yazısı, açıklama ve kısa kesitler `paket.md` ile `kisa-paket.md` içinden, kapak `thumbnail/` içindeki en yeni görselden gelir.
 
 - **Metin**: tek yerdedir. Kısa video seçiliyken `kisa-metin.md`, uzun video seçiliyken `metin.md` görünür ve düzeltilir; öteki dosya olduğu gibi kalır. Seçilmediyse klasörde hangisi varsa o açılır.
-- **Video**: `cikti/` içindeki en yeni video, sayfada adın altındaki düğmeyle bilgisayarın kendi oynatıcısında açılır. Dosya kopyalanmaz.
+- **Video**: `cikti/` içindeki en yeni video, Video sekmesinden bilgisayarın kendi oynatıcısında ya da klasöründe açılır. Dosya kopyalanmaz.
 - **Düzenleme**: metin, başlık, kapak yazısı, açıklama ve Shorts sayfada düzeltilir, Kaydet o videonun dosyasına yazar. Yalnız değişen bölüm değişir. Her kayıttan önce dosyanın eski hali `veri/studyo/yedek/<video>/` içine kopyalanır. Dosya bu arada başka yerden değiştiyse üstüne yazmaz, iki hali gösterip sorar.
-- **Takvim**: yayın sürüklenince yalnız kayıttaki günü değişir, klasör adı aynı kalır.
+- **Takvim**: Stüdyo bununla açılır, Masa yanındaki düğmededir. Yayının altında videonun adımı ve geciktiyse o yazar. Yayına basınca video üstte pencere olarak açılır; dışına, çarpıya ya da Esc'e basınca kapanır. Yayın sürüklenince yalnız kayıttaki günü değişir, klasör adı aynı kalır.
 - **Adımlar** `uygulama/adimlar.json` içindedir: ad, sıra, iş, düğme, kimde başladığı (`kim`), kontrol listesi. İngilizcesi aynı satırdaki `en` içindedir. Değişince sayfayı yenilemek yeter. `id` sabit kalsın, kayıtlar onu kullanır. `biter`, o dosya gelince adımın kendiliğinden geçtiğini söyler (uzun videoda `kisa` ile başlayan dosyalar sayılmaz, kısa videoda metin `kisa-metin.md`'dir).
 - **Kayıtlar** `veri/studyo/kayit.json` içindedir: elle seçilen adım, sıra kimde, tarihler, kontroller, fikirler, kurallar.
 - Bir fikre video klasörü açılınca o fikrin kaydına `"klasor": "AAAA-AA-GG_ad"` yazılır; yoksa video iki kez görünür.

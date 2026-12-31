@@ -85,7 +85,7 @@ const sayfaCiz = () => ciz();
 function ciz(yeni) {
   if (/^#(hepsi|ofis)$/.test(location.hash)) { const g = location.hash.slice(1); if (g !== gorunum) { gorunum = g; iste('/api/ayar', { gorunum }).catch(() => { }); } }
   cubuk(); ofisGoster();
-  if (Studyo.burada()) return Studyo.ciz(yeni);
+  if (Studyo.burada()) return Studyo.ciz(yeni); Studyo.ort(false);
   if (!isler) return;
   const a = bul(), odak = document.activeElement?.dataset?.k, y = yeni ? (a ? 0 : konum.get(location.hash) || 0) : $('#sayfa').scrollTop; $('#sayfa').innerHTML = a ? ic(a) : ana();
   kaydir(y); ofisGoster();
