@@ -12,7 +12,7 @@ UYG = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(UYG.parent / 'ortak'), str(UYG.parent / 'ortak' / 'pencere')]
 import derle as pencere, iki_dil
 CIKTI = UYG.parent / '_paketler'
-AD, TARIH = 'Developer Hub', (2026, 12, 30, 12, 0, 0)
+AD, TARIH = 'Developer Hub', (2026, 12, 31, 12, 0, 0)
 DISARIDA = ('paketleme/', 'README.md', 'BAGLANTI.md', 'test', '.git')  # yalnız depoda
 GEREKLI = ('Developer Hub.exe', 'BENIOKU.txt', 'CLAUDE.md', 'LICENSE', *('uygulama/' + d for d in ('public/lucide-LICENSE.txt', 'server.js', 'surum.json', 'kur.ps1', 'guncelle.ps1', 'kaldir.ps1', 'pencere/pencere.json', 'pencere/Microsoft.Web.WebView2.Core.dll', 'pencere/WebView2Loader.dll', 'pencere/WebView2-LICENSE.txt')))
 S, ST = 'uygulama/server.js', 'uygulama/studyo.js'

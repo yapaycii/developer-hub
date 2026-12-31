@@ -130,7 +130,9 @@ const TUR = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; char
 const CSP = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'";
 const izinli = new Set([`127.0.0.1:${PORT}`, `localhost:${PORT}`]);
 const govde = (req, sinir = 1e4) => new Promise((res, rej) => { let s = ''; req.setEncoding('utf8'); req.on('data', d => { s += d; if (s.length > sinir) { rej(hata('Çok uzun.', 413)); req.destroy(); } }); req.on('end', () => { try { const o = JSON.parse(s); if (!o || typeof o !== 'object') throw 0; res(o); } catch { rej(hata('Bozuk istek')); } }); req.on('error', rej); });
-const klasorAc = k => { if (!k) throw hata('Klasör bulunamadı.', 404); spawn(process.platform === 'win32' ? 'explorer.exe' : process.platform === 'darwin' ? 'open' : 'xdg-open', [k], { stdio: 'ignore', detached: true }).on('error', () => { }).unref(); };
+// Klasörü ya da dosyayı bilgisayarın kendi programıyla açar. goster: dosyayı açmaz, klasöründe seçili gösterir (Windows).
+// Windows'ta yol hep tırnaklı gider, explorer virgülden böler.
+const ac = (k, m, goster) => { if (!k) throw hata(m, 404); if (process.platform === 'win32') k = `${goster ? '/select,' : ''}"${k}"`; else if (goster) k = path.dirname(k); spawn(process.platform === 'win32' ? 'explorer.exe' : process.platform === 'darwin' ? 'open' : 'xdg-open', [k], { stdio: 'ignore', detached: true, windowsVerbatimArguments: true }).on('error', () => { }).unref(); };
 const sunucu = http.createServer(async (req, res) => {
   const json = (o, k = 200) => { res.writeHead(k, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(o)); };
   try {
@@ -150,11 +152,12 @@ const sunucu = http.createServer(async (req, res) => {
       case 'GET /api/adaylar': return json(adaylar());
       case 'POST /api/ekle': { const id = ekle(await govde(req)); return json({ id, isler: await hepsi(6e4) }); }
       case 'POST /api/is': degistir(await govde(req)); return json({ isler: await hepsi(6e4) });
-      case 'POST /api/klasor': klasorAc(klasorBul(oku((await govde(req)).id))); return json({});
+      case 'POST /api/klasor': ac(klasorBul(oku((await govde(req)).id)), 'Klasör bulunamadı.'); return json({});
       case 'POST /api/ayar': ayarYaz(await govde(req)); return json({});
       case 'GET /api/studyo': return json(studyo.oku());
       case 'POST /api/studyo': { const s = studyo.yap(await govde(req, 1e6)); return json({ ...s, studyo: studyo.oku() }); }
-      case 'POST /api/studyo/klasor': klasorAc(studyo.klasor((await govde(req)).id)); return json({});
+      case 'POST /api/studyo/klasor': ac(studyo.klasor((await govde(req)).id), 'Klasör bulunamadı.'); return json({});
+      case 'POST /api/studyo/film': { const g = await govde(req); ac(studyo.film(g.id), 'Video bulunamadı.', g.goster === true); return json({}); }
     }
     if (req.method !== 'GET') throw hata('Bulunamadı', 404);
     let f = path.join(PUB, yol === '/' ? 'index.html' : path.basename(yol));

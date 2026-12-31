@@ -57,6 +57,9 @@ async function studyo() {
   let S = await at('/api/studyo'), v = bul(S);
   assert.equal(S.videolar.length, 1); assert.equal(v.ad, 'İlk <b>'); assert.deepEqual(v.basliklar, ['İlk <b>', 'İkinci']); assert.equal(v.kapakYazi, 'KISA'); assert.equal(v.acik.yt, 'selam'); assert.deepEqual(v.shorts, ['Açılış']); assert.equal(v.metin, '## 1. Açılış\nMerhaba [1: yorum]');
   assert.equal(S.adimlar[v.adim].id, 'metin'); assert.equal(v.kim, 'sen');
+  // Tür: elde hangi metin varsa o. Seçim yalnız kayda yazılır, kısa videonun adımını kisa-metin.md ve kisa* sesler ilerletir.
+  assert.equal(v.tur, 'uzun'); v = bul(await st({ islem: 'tur', id: V, deger: 'kisa' })); assert.equal(v.tur, 'kisa'); assert.equal(v.adim, 0); assert.equal(v.metin, '## 1. Açılış\nMerhaba [1: yorum]'); await st({ islem: 'tur', id: V, deger: 'x' }, 400); await st({ islem: 'geri' });
+  assert.equal(v.film, ''); await at('/api/studyo/film', { id: V }, 404); await at('/api/studyo/film', { id: '../..' }, 404);
   v = bul(await st({ islem: 'kim', id: V, deger: 'claude' })); assert.equal(v.kim, 'claude');
   v = bul(await st({ islem: 'adim', id: V, deger: 'ses' })); assert.equal(v.adim, 2); assert.equal(v.kim, 'sen');
   v = bul(await st({ islem: 'geri' })); assert.equal(v.adim, 1); await st({ islem: 'geri' }, 409);
@@ -64,6 +67,9 @@ async function studyo() {
   assert.equal(agac(), once); // buraya kadar video klasörüne hiçbir şey yazılmadı
   vdos('ses/kisa.wav'); assert.equal(bul(await at('/api/studyo')).adim, 0); vdos('ses/kayit.wav'); assert.equal(bul(await at('/api/studyo')).adim, 3);
   assert.equal((await fetch(`${A}/kapak/${V}`)).status, 404); vdos('thumbnail/a.PNG'); assert.equal((await fetch(`${A}/kapak/${V}`)).headers.get('content-type'), 'image/png'); assert.equal((await fetch(`${A}/kapak/..%2F..`)).status, 404);
+  vdos('cikti/not.txt'); assert.equal(bul(await at('/api/studyo')).film, ''); vdos('cikti/Son hali.mp4'); v = bul(await at('/api/studyo')); assert.equal(v.film, 'Son hali.mp4'); assert.equal(v.adim, 4);
+  const kv = path.join(kok, 'videolar', '2026-01-03_kisa'); fs.mkdirSync(path.join(kv, 'ses'), { recursive: true }); fs.writeFileSync(path.join(kv, 'kisa-metin.md'), 'kısa'); v = bul(await at('/api/studyo'), '2026-01-03_kisa'); assert.equal(v.tur, 'kisa'); assert.equal(v.adim, 1);
+  fs.writeFileSync(path.join(kv, 'ses', 'kisa.wav'), 'x'); assert.equal(bul(await at('/api/studyo'), '2026-01-03_kisa').adim, 3); fs.rmSync(kv, { recursive: true });
   const f1 = (await at('/api/studyo', { islem: 'fikir', deger: ' Yeni <i> ' })).id; v = bul(await st({ islem: 'metin', id: f1, deger: 'deneme' }), f1); assert.equal(v.ad, 'Yeni <i>'); assert.equal(v.metin, 'deneme'); assert.equal(v.adim, 0);
   S = await st({ islem: 'plan', id: f1, p: 'yt', t: '2026-01-05' }); assert.equal(S.planlar[0].t, '2026-01-05'); S = await st({ islem: 'plan', id: f1, plan: 'p-1', p: 'x', t: '2026-01-06' }); assert.deepEqual(S.planlar, [{ id: 'p-1', v: f1, p: 'x', t: '2026-01-06' }]);
   await st({ islem: 'plan', id: f1, p: 'yt', t: 'dün' }, 400); await st({ islem: 'adim', id: '__proto__', deger: 'ses' }, 404); await st({ islem: 'adim', id: V, deger: 'yok' }, 400);

@@ -80,11 +80,13 @@ Her iş `veri/<kimlik>.json` dosyasıdır (git dışında); ekran 15 saniyede bi
 - `gizli`: listeden çıkarılan iş. Dosya silinmez.
 
 ## Stüdyo
-Videolar çalışma alanındaki `videolar/AAAA-AA-GG_ad/` klasörlerinden okunur (başka yerde değilse uygulamanın kendi klasöründe `videolar` aç) (`metin.md` ya da `ses/` varsa). Başlık, kapak yazısı, açıklama ve Shorts `paket.md` ile `kisa-paket.md` içinden, kısa metin `kisa-metin.md` içinden, kapak `thumbnail/` içindeki en yeni görselden gelir.
+Videolar çalışma alanındaki `videolar/AAAA-AA-GG_ad/` klasörlerinden okunur (başka yerde değilse uygulamanın kendi klasöründe `videolar` aç) (`metin.md`, `kisa-metin.md` ya da `ses/` varsa). Başlık, kapak yazısı, açıklama ve kısa kesitler `paket.md` ile `kisa-paket.md` içinden, kapak `thumbnail/` içindeki en yeni görselden gelir.
 
+- **Metin**: tek yerdedir. Kısa video seçiliyken `kisa-metin.md`, uzun video seçiliyken `metin.md` görünür ve düzeltilir; öteki dosya olduğu gibi kalır. Seçilmediyse klasörde hangisi varsa o açılır.
+- **Video**: `cikti/` içindeki en yeni video, sayfada adın altındaki düğmeyle bilgisayarın kendi oynatıcısında açılır. Dosya kopyalanmaz.
 - **Düzenleme**: metin, başlık, kapak yazısı, açıklama ve Shorts sayfada düzeltilir, Kaydet o videonun dosyasına yazar. Yalnız değişen bölüm değişir. Her kayıttan önce dosyanın eski hali `veri/studyo/yedek/<video>/` içine kopyalanır. Dosya bu arada başka yerden değiştiyse üstüne yazmaz, iki hali gösterip sorar.
 - **Takvim**: yayın sürüklenince yalnız kayıttaki günü değişir, klasör adı aynı kalır.
-- **Adımlar** `uygulama/adimlar.json` içindedir: ad, sıra, iş, düğme, kimde başladığı (`kim`), kontrol listesi. İngilizcesi aynı satırdaki `en` içindedir. Değişince sayfayı yenilemek yeter. `id` sabit kalsın, kayıtlar onu kullanır. `biter`, o dosya gelince adımın kendiliğinden geçtiğini söyler (`kisa` ile başlayan dosyalar sayılmaz).
+- **Adımlar** `uygulama/adimlar.json` içindedir: ad, sıra, iş, düğme, kimde başladığı (`kim`), kontrol listesi. İngilizcesi aynı satırdaki `en` içindedir. Değişince sayfayı yenilemek yeter. `id` sabit kalsın, kayıtlar onu kullanır. `biter`, o dosya gelince adımın kendiliğinden geçtiğini söyler (uzun videoda `kisa` ile başlayan dosyalar sayılmaz, kısa videoda metin `kisa-metin.md`'dir).
 - **Kayıtlar** `veri/studyo/kayit.json` içindedir: elle seçilen adım, sıra kimde, tarihler, kontroller, fikirler, kurallar.
 - Bir fikre video klasörü açılınca o fikrin kaydına `"klasor": "AAAA-AA-GG_ad"` yazılır; yoksa video iki kez görünür.
 - Program hiçbir yere video yüklemez, paylaşım yapmaz.

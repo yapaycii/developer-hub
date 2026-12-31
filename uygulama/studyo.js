@@ -2,7 +2,7 @@
 // Fikirler, adımlar, tarihler ve kurallar veri/studyo/kayit.json içindedir. Adımların tanımı: adimlar.json.
 'use strict';
 const fs = require('fs'), path = require('path');
-const PLAT = ['yt', 'shorts', 'ig', 'tt', 'x'], RESIM = /\.(png|jpe?g|webp)$/i;
+const PLAT = ['yt', 'shorts', 'ig', 'tt', 'x'], RESIM = /\.(png|jpe?g|webp)$/i, FILM = /\.(mp4|mov|mkv|webm|m4v)$/i;
 const hata = (m, kod = 400) => Object.assign(new Error(m), { kod });
 const metin = x => typeof x === 'string' && x.trim() !== '';
 const dosyaOku = f => { try { return fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n'); } catch { return ''; } };
@@ -98,21 +98,23 @@ module.exports = ({ veri, kok }) => {
     yedekle(y, sonra); if (once) koy(y, once); else fs.unlinkSync(y);
   }
 
-  // Yalnız .gitkeep, README ya da calisma/ olan klasör video sayılmaz: metin.md ya da ses/ gerekir.
-  const klasorler = () => icerik(VIDEO).filter(a => /^\d{4}-\d\d-\d\d_/.test(a) && (fs.existsSync(path.join(VIDEO, a, 'metin.md')) || fs.existsSync(path.join(VIDEO, a, 'ses')))).reverse(); // yeni olan önce
-  const kapakBul = a => icerik(path.join(VIDEO, a, 'thumbnail')).filter(f => RESIM.test(f)).map(f => { const y = path.join(VIDEO, a, 'thumbnail', f); return { y, t: fs.statSync(y).mtimeMs }; }).sort((x, y) => y.t - x.t)[0];
-  // "kisa" ile başlayan dosyalar kısa videonundur, uzun videonun adımını ilerletmez.
-  const bitti = (b, a) => !!b && (b.dosya ? fs.existsSync(path.join(VIDEO, a, b.dosya)) : icerik(path.join(VIDEO, a, b.klasor)).some(f => !/^kisa/i.test(f) && b.uzanti.includes(path.extname(f).slice(1).toLowerCase())));
+  // Yalnız .gitkeep, README ya da calisma/ olan klasör video sayılmaz: metin.md, kisa-metin.md ya da ses/ gerekir.
+  const klasorler = () => icerik(VIDEO).filter(a => /^\d{4}-\d\d-\d\d_/.test(a) && ['metin.md', 'kisa-metin.md', 'ses'].some(f => fs.existsSync(path.join(VIDEO, a, f)))).reverse(); // yeni olan önce
+  const enYeni = (a, alt, tur) => icerik(path.join(VIDEO, a, alt)).filter(f => tur.test(f)).map(f => { const y = path.join(VIDEO, a, alt, f); return { y, t: fs.statSync(y).mtimeMs }; }).sort((x, y) => y.t - x.t)[0];
+  const kapakBul = a => enYeni(a, 'thumbnail', RESIM), filmBul = a => enYeni(a, 'cikti', FILM); // bitmiş video cikti/ içindedir
+  // Kısa videonun metni kisa-metin.md'dir. "kisa" ile başlayan dosyalar uzun videonun adımını ilerletmez.
+  const bitti = (b, a, kisa) => !!b && (b.dosya ? fs.existsSync(path.join(VIDEO, a, (kisa ? 'kisa-' : '') + b.dosya)) : icerik(path.join(VIDEO, a, b.klasor)).some(f => (kisa || !/^kisa/i.test(f)) && b.uzanti.includes(path.extname(f).slice(1).toLowerCase())));
 
   function video(id, v, A) {
     const kl = v.klasor, yer = i => Math.max(0, A.findIndex(a => a.id === i));
     const o = d => dosyaOku(path.join(VIDEO, kl, d));
     const p = paketOku(kl ? { metinMd: o('metin.md'), paket: o('paket.md'), kisaMetin: o('kisa-metin.md'), kisaPaket: o('kisa-paket.md') } : { metinMd: '', paket: '', kisaMetin: '', kisaPaket: '' });
-    const gor = kl ? Math.min(A.length - 1, A.findLastIndex(a => bitti(a.biter, kl)) + 1) : 0;
+    const tur = v.tur || (p.metin && !p.kisaMetin ? 'uzun' : 'kisa'), film = kl && filmBul(kl); // seçilmediyse klasörde hangi metin varsa o
+    const gor = kl ? Math.min(A.length - 1, A.findLastIndex(a => bitti(a.biter, kl, tur === 'kisa')) + 1) : 0;
     // Elle seçilen adım geçerlidir; sonradan klasöre yeni dosya gelirse adım kendiliğinden ilerler.
     const n = !A.some(a => a.id === v.adim) ? gor : gor > yer(v.gorulen) ? Math.max(gor, yer(v.adim)) : yer(v.adim), kapak = kl && kapakBul(kl);
     return {
-      id, klasor: kl || '', gizli: !!v.gizli, fikir: v.fikir || '', adim: n, gorulen: A[gor].id, kim: (v.kimAdim === A[n].id ? v.kim : A[n].kim) === 'claude' ? 'claude' : 'sen',
+      id, klasor: kl || '', tur, film: film ? path.basename(film.y) : '', gizli: !!v.gizli, fikir: v.fikir || '', adim: n, gorulen: A[gor].id, kim: (v.kimAdim === A[n].id ? v.kim : A[n].kim) === 'claude' ? 'claude' : 'sen',
       ad: v.baslik || p.ad || v.ad || (kl ? kl.slice(11).replace(/[-_]+/g, ' ') : 'Adsız'), secili: !!v.baslik, basliklar: [...new Set([...p.basliklar, ...(v.basliklar || [])])],
       metin: p.metin || v.metin || '', metinDosyada: !!p.metin, kisaMetin: p.kisaMetin, kapak: kapak ? Math.round(kapak.t) : 0, kapakYazi: p.kapakYazi || v.kapakYazi || '', kapakDosyada: !!p.kapakYazi,
       acik: { ...v.acik, ...p.acik }, acikDosyada: Object.keys(p.acik), tik: v.tik || {}, shorts: [...new Set([...p.shorts, ...(v.shorts || [])])]
@@ -168,6 +170,7 @@ module.exports = ({ veri, kok }) => {
       case 'fikir': { const f = dolu(g.deger, 300); let n = 1; while (k.videolar[`f-${n}`]) n++; id = `f-${n}`; k.videolar[id] = { ad: f.length > 60 ? f.slice(0, 57).replace(/\s+\S*$/, '') + '…' : f, fikir: f }; break; }
       case 'adim': if (!A.some(a => a.id === g.deger)) throw hata('Bozuk istek'); Object.assign(v(), { adim: g.deger, gorulen: video(id, R[id], A).gorulen }); break;
       case 'kim': if (!['sen', 'claude'].includes(g.deger)) throw hata('Bozuk istek'); Object.assign(v(), { kim: g.deger, kimAdim: A[video(id, R[id], A).adim].id }); break;
+      case 'tur': if (!['kisa', 'uzun'].includes(g.deger)) throw hata('Bozuk istek'); v().tur = g.deger; break;
       case 'not': v().fikir = kisalt(g.deger, 2000); break;
       case 'metin': v().metin = kisalt(g.deger, 60000); break;
       case 'kapakYazi': v().kapakYazi = kisalt(g.deger, 40); break;
@@ -194,6 +197,6 @@ module.exports = ({ veri, kok }) => {
     const sonra = JSON.stringify(k, null, 2) + '\n'; yaz(sonra); son = { once, sonra, dosya }; return { id };
   }
   const klasor = id => { const v = kayitlar(kayit())[id]; return v?.klasor && fs.existsSync(path.join(VIDEO, v.klasor)) ? path.join(VIDEO, v.klasor) : null; };
-  return { oku, yap, klasor, kapak: id => { const k = klasor(id); return k && kapakBul(path.basename(k))?.y; } };
+  return { oku, yap, klasor, film: id => { const k = klasor(id); return k && filmBul(path.basename(k))?.y; }, kapak: id => { const k = klasor(id); return k && kapakBul(path.basename(k))?.y; } };
 };
 module.exports.paketOku = paketOku;
